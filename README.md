@@ -62,7 +62,8 @@ Options:
 | Option | What it does |
 |---|---|
 | `--profile handheld` (default) | Faster cartridge and work-RAM timing: about 5% less work on heavy frames. Works in mGBA and on good flash carts; some emulator cores and cheap reproduction carts crash with it. |
-| `--profile compatible` | Default timing. Use this if the handheld build crashes or shows garbage. |
+| `--profile fast-rom` | Faster cartridge timing only. Use this if the handheld build crashes or shows garbage. |
+| `--profile compatible` | Default timing. Works everywhere, including reproduction carts. |
 | `--bright` | Brighter, more saturated colours (gamma 0.7, +15% saturation) for small handheld screens. |
 | `--experimental` | Also applies two upstream speed-up branches that are not merged yet (`gba-blank-work`, `gba-game-logic-costs`): 5–29% less work in the heaviest scenes. Their authors marked them work in progress; this builder's 83-recording check is the only testing they have had. |
 | `--bios PATH` | Your own GBA BIOS dump, so the header carries the boot logo. Needed only for a real GBA with a cart that doesn't patch the header. |
@@ -70,6 +71,23 @@ Options:
 The upstream commits are pinned in `pins.env`, so everyone builds the same
 thing. If an experimental branch disappears upstream, build without
 `--experimental`.
+
+## Which build should I pick?
+
+`./build-all.sh --rom /path/to/your/dump.sfc` makes all five into
+`out/chrono-trigger-gba-builds/`, with a `READ ME.txt` that says which is
+which. To make just one, use the `build.sh` options in the table.
+
+| Build | `build.sh` options | Use it when |
+|---|---|---|
+| 1 - RG35XX SP - fastest (recommended) | `--bright --experimental` | Playing on a handheld with the mGBA core. Fastest; includes the unmerged speed-ups. |
+| 2 - RG35XX SP - bright | `--bright` | Build 1 misbehaves somewhere: same, without the experimental speed-ups. |
+| 3 - RG35XX SP - original colours | (none) | You prefer the SNES's original, darker colours. |
+| 4 - fast cartridge only | `--profile fast-rom` | Builds 1–3 crash on your emulator core or flash cart (the fast work-RAM setting). |
+| 5 - compatible (any emulator) | `--profile compatible` | Anything else fails, or a cheap reproduction cart. Slowest. |
+
+Builds 1 and 2 passed all 83 test recordings with clean audio. 3–5 are the
+same program as 2, packed differently.
 
 ## Test your build (optional)
 

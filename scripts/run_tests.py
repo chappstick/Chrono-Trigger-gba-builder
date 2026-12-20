@@ -98,6 +98,8 @@ def main():
     pack_flags = []
     if info.get("PROFILE") == "handheld":
         pack_flags += ["--fast-rom", "--fast-work-ram"]
+    elif info.get("PROFILE") == "fast-rom":
+        pack_flags += ["--fast-rom"]
     if info.get("BRIGHT") == "1":
         pack_flags += ["--colours", "port-style"]
 

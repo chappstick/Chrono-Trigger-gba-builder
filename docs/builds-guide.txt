@@ -1,0 +1,29 @@
+Chrono Trigger for GBA - your builds
+Made by build-all.sh from your own cartridge dump: keep these for yourself,
+don't share them.
+Use the mGBA core on the RG35XX SP.
+
+1 - RG35XX SP - fastest (recommended)
+    Brighter colours, fast cartridge + work-RAM timing, plus the two upstream
+    speed-up branches (unmerged, work in progress). Passed all 83 test
+    recordings with clean audio. Up to ~29% faster than #2 in heavy scenes.
+
+2 - RG35XX SP - bright
+    Same as #1 without the experimental speed-ups. Use if #1 misbehaves.
+    Passed all 83 recordings.
+
+3 - RG35XX SP - original colours
+    Same as #2 with the SNES's original, darker colours.
+
+4 - fast cartridge only
+    Original colours, fast cartridge timing only. For flash carts or
+    emulators that crash with #1-#3 (the fast work-RAM setting).
+
+5 - compatible (any emulator)
+    Default timing and colours. Works on any GBA emulator core and on
+    reproduction carts. Slowest.
+
+Controls: L or R held + A = menu (SNES X); L or R held + B = SNES Y;
+L + R together = run from battle.
+None of these has the GBA boot logo, so they run in emulators and on flash
+carts that patch the header, not on a real GBA's own BIOS.

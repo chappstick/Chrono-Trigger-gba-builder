@@ -15,6 +15,8 @@ usage: ./build.sh --rom PATH [options]
   --rom PATH         your Chrono Trigger (USA) cartridge dump (.sfc), required
   --profile NAME     handheld (default): fast cartridge and work-RAM timing, for
                        emulators (mGBA) and good flash carts
+                     fast-rom: fast cartridge timing only, for setups that
+                       crash with handheld
                      compatible: default timing, works everywhere
   --bright           brighter, more saturated colours for small handheld screens
   --experimental     also apply the upstream speed-up branches that are not
@@ -42,7 +44,7 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$ROM" ] || { usage >&2; exit 2; }
 [ -f "$ROM" ] || { echo "build: no file at $ROM" >&2; exit 2; }
-case "$PROFILE" in handheld|compatible) ;; *) echo "build: unknown profile $PROFILE" >&2; exit 2 ;; esac
+case "$PROFILE" in handheld|fast-rom|compatible) ;; *) echo "build: unknown profile $PROFILE" >&2; exit 2 ;; esac
 ROM="$(cd "$(dirname "$ROM")" && pwd)/$(basename "$ROM")"
 [ -z "$BIOS" ] || BIOS="$(cd "$(dirname "$BIOS")" && pwd)/$(basename "$BIOS")"
 
@@ -97,6 +99,7 @@ echo "== preparing the event scripts from your cartridge"
 
 pack_args=()
 [ "$PROFILE" = handheld ] && pack_args+=(--fast-rom --fast-work-ram)
+[ "$PROFILE" = fast-rom ] && pack_args+=(--fast-rom)
 [ "$BRIGHT" = 1 ] && pack_args+=(--profile port-style)
 [ -n "$BIOS" ] && pack_args+=(--bios "$BIOS")
 
