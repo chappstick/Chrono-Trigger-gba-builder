@@ -2,6 +2,12 @@
 
 I wanted to have chrono trigger on my gba, so Claude helped me do it, I wanted to share it so others could do the same.
 
+<p align="center">
+  <img src="docs/images/rg35xxsp-house.jpg" alt="The GBA build running on an Anbernic RG35XX SP: the opening scene with a dialog box" height="360">
+  <img src="docs/images/rg35xxsp-fair.jpg" alt="The GBA build running on an Anbernic RG35XX SP: walking through the Millennial Fair" height="360">
+</p>
+<p align="center"><em>The fastest build running on an Anbernic RG35XX SP with the mGBA core.</em></p>
+
 Build a playable Game Boy Advance version of Chrono Trigger from **your own
 SNES cartridge dump**, tuned for handhelds such as the Anbernic RG35XX SP.
 
