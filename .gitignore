@@ -1,0 +1,13 @@
+# Nothing derived from a cartridge may be committed: ROMs, built GBA images,
+# saves, screenshots, recordings of play.
+*.sfc
+*.smc
+*.gba
+*.sav
+*.srm
+*.png
+*.wav
+roms/
+work/
+out/
+__pycache__/
